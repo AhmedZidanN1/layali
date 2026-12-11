@@ -318,3 +318,6 @@
 
 /* static-reveal-hook */
 if(location.search.indexOf("static")>-1){var _n=0;var _t=setInterval(function(){$$(".card").forEach(function(c){c.classList.add("in")});if(++_n>25)clearInterval(_t)},100);}
+
+/* deck-eager */
+setTimeout(function(){$$(".showcase .deck img").forEach(function(im){if(im.loading==="lazy"){im.loading="eager";im.src=im.src;}})},400);
