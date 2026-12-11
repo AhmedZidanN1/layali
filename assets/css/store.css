@@ -156,3 +156,10 @@ footer a:hover{color:var(--fg)}
 .hero-card:hover{transform:translateY(-8px) scale(1.02)!important;box-shadow:0 30px 50px -30px rgba(0,0,0,.55)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 @media (prefers-reduced-motion: reduce){.card,.btn,.chip,.hero-card,.brand-logo svg{transition:none!important}}
+
+@media(max-width:880px){
+  .showcase{height:auto;padding:44px 0 10px}
+  .showcase .pin{position:static;height:auto;display:block;overflow:visible}
+  .showcase .deck{width:min(86vw,360px);margin:0 auto}
+  .showcase .cap{position:static;margin-top:16px}
+}
