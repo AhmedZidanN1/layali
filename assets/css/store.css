@@ -163,3 +163,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   .showcase .deck{width:min(86vw,360px);margin:0 auto}
   .showcase .cap{position:static;margin-top:16px}
 }
+
+@media(max-width:880px){
+  .hdr .wrap{height:auto;min-height:64px;padding:10px 0}
+  .hdr{padding-top:env(safe-area-inset-top,0px)}
+}
