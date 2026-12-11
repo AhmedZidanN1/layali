@@ -168,3 +168,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   .hdr .wrap{height:auto;min-height:64px;padding:10px 0}
   .hdr{padding-top:env(safe-area-inset-top,0px)}
 }
+
+@media(max-width:880px){
+  .brand-logo img{height:34px!important;width:auto!important;margin:0}
+  .hdr .wrap{padding-inline:16px}
+}
