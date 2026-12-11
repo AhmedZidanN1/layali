@@ -103,3 +103,9 @@ select.chip{appearance:none}
 footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);font-size:14px}
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
 @media (prefers-reduced-motion: reduce){[data-reveal]{opacity:1;transform:none}.hero-bg,.rail,.card,.hero-card{transition:none!important}}
+
+/* hero-scrim: keeps headline readable over pale supplier photos */
+.hero:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(72% 58% at 50% 42%,rgba(250,246,241,.96),rgba(250,246,241,.72) 58%,rgba(250,246,241,.25) 100%)}
+.hero .wrap{position:relative;z-index:2}
+.hero-bg img{opacity:.5}
