@@ -173,3 +173,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   .brand-logo img{height:34px!important;width:auto!important;margin:0}
   .hdr .wrap{padding-inline:16px}
 }
+
+/* image-fill: never a small picture in a big empty frame */
+.hero-card img,.rail .card img,.card img,.showcase .deck img{width:100%!important;height:100%!important;object-fit:cover!important;display:block}
+.hero-card,.rail .card{overflow:hidden}
