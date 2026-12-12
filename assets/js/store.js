@@ -312,6 +312,7 @@
   });
 })();
 
+var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 /* static-reveal-hook */
 if(location.search.indexOf("static")>-1){var _n=0;var _t=setInterval(function(){$$(".card").forEach(function(c){c.classList.add("in")});if(++_n>25)clearInterval(_t)},100);}
 
