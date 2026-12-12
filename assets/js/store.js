@@ -148,6 +148,11 @@
       '</div><div class="legal">'+esc(C.legal)+'</div></div></footer>';
   }
   var CARDN = 0;
+  function shortName(n){
+  n=String(n||''); var cut=n.split(/[،,]/)[0];
+  if(cut.length>62){ cut=cut.slice(0,62); var sp=cut.lastIndexOf(' '); if(sp>30) cut=cut.slice(0,sp); cut+='…'; }
+  return cut;
+}
   function card(p){
     CARDN++;
     var eager = CARDN <= 6;
@@ -155,7 +160,7 @@
     var badge = p.discount>=30 ? '<span class="badge">-'+p.discount+'%</span>' : '';
     return '<a class="card" href="p/'+p.id+'.html">'+badge+
       '<div class="ph"><img src="'+imgSrc(p,1)+'" alt="'+esc(p.name)+'" loading="'+((CARDN<=6)?'eager':'lazy')+'" decoding="async" width="450" height="600" onerror="this.parentNode.classList.add(\'noimg\')"></div>'+
-      '<div class="meta"><h3 class="nm">'+esc(p.name)+'</h3>'+
+      '<div class="meta"><h3 class="nm">'+esc(shortName(p.name))+'</h3>'+
       '<div class="pr"><b>'+egp(p.price_egp)+'</b>'+off+'</div>'+
       rtBlock(p)+'</div></a>';
   }
