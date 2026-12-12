@@ -62,11 +62,22 @@
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, {threshold:0.01, rootMargin:'0px 0px 0px 0px'});
 
+  function shortName(n){
+    n = String(n||'');
+    var cut = n.split(/[،,]/)[0];
+    if(cut.length > 62){
+      cut = cut.slice(0,62);
+      var sp = cut.lastIndexOf(' ');
+      if(sp > 30) cut = cut.slice(0,sp);
+      cut += '…';
+    }
+    return cut;
+  }
   function cardHTML(p, i){
     return '<a class="card" data-reveal href="#/p/'+p.id+'" style="transition-delay:'+Math.min(i*45,320)+'ms">'
       + '<div class="shot"><img loading="lazy" src="'+img(p,true)+'" alt="'+esc(p.name)+'">'
       + (p.rating ? '<span class="badge">★ '+p.rating.toFixed(1)+'</span>' : '')
-      + '</div><div class="body"><p class="name">'+esc(p.name)+'</p><div class="price">'+egp(p.price_egp)+'</div></div>'
+      + '</div><div class="body"><p class="name">'+esc(shortName(p.name))+'</p><div class="price">'+egp(p.price_egp)+'</div></div>'
       + '<span class="quick">اطلب على واتساب</span></a>';
   }
 
