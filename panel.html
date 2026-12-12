@@ -1,0 +1,158 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة تحكم لَيالي</title>
+<style>
+:root{--bg:#0e0c0a;--card:#171310;--line:#2c241d;--ink:#f4ece2;--mut:#a1927f;--gold:#c9a227}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif}
+header{padding:18px 16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:18px;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
+input,select,textarea{width:100%;background:#0b0908;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 11px;font:inherit}
+button{background:var(--gold);color:#1a1408;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+th{color:var(--mut);font-weight:600;font-size:12px}
+td img{width:42px;height:42px;object-fit:cover;border-radius:8px;background:#000}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 220px}
+.status{font-size:13px;color:var(--mut);margin-top:8px;white-space:pre-wrap}
+.ok{color:#7bd88f}.bad{color:#ff8080}
+.hide{display:none}
+</style></head><body>
+<header><h1>لوحة تحكم لَيالي</h1><span id="count" class="status"></span>
+<span style="flex:1"></span>
+<a href="./" class="status">← المتجر</a></header>
+<div class="wrap">
+
+<div class="card" id="authCard">
+  <label for="tok">مفتاح GitHub (صلاحية تعديل المستودع فقط، بيتخزن على الجهاز ده ومش بيتبعت لأي حد)</label>
+  <div class="row">
+    <input id="tok" type="password" placeholder="github_pat_..." autocomplete="off">
+    <button id="saveTok">حفظ المفتاح</button>
+    <button id="forgetTok" class="ghost">نسيان</button>
+  </div>
+  <div class="status" id="authStatus"></div>
+</div>
+
+<div class="card">
+  <div class="row">
+    <div><label>بحث بالاسم أو الكود</label><input id="q" placeholder="اكتب حاجة من اسم المنتج"></div>
+    <div><label>القسم</label><select id="catSel"><option value="">كل الأقسام</option></select></div>
+    <div><label>&nbsp;</label><button id="reload" class="ghost">تحديث من المستودع</button></div>
+  </div>
+  <div class="status" id="loadStatus">جارٍ تحميل المنتجات…</div>
+</div>
+
+<div class="card">
+  <table><thead><tr><th></th><th>المنتج</th><th>السعر</th><th>ظاهر</th><th></th></tr></thead>
+  <tbody id="rows"></tbody></table>
+</div>
+
+<div class="card hide" id="editCard">
+  <h2 style="font-size:16px;margin:0 0 10px">تعديل المنتج</h2>
+  <div class="row">
+    <div><label>الاسم</label><input id="fName"></div>
+    <div><label>السعر (جنيه)</label><input id="fPrice" type="number" step="1"></div>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <div><label>القسم</label><input id="fCat"></div>
+    <div><label>القسم الفرعي</label><input id="fSub"></div>
+    <div><label>ظاهر في المتجر</label><select id="fVis"><option value="1">ظاهر</option><option value="0">مخفي</option></select></div>
+  </div>
+  <div style="margin-top:10px"><label>الوصف</label><textarea id="fDesc" rows="3"></textarea></div>
+  <div class="row" style="margin-top:12px">
+    <div><button id="applyEdit">حفظ التعديل في المستودع</button></div>
+    <div><button id="cancelEdit" class="ghost">إلغاء</button></div>
+  </div>
+  <div class="status" id="saveStatus"></div>
+</div>
+
+</div>
+<script>
+var OWNER='ahmedzidann1', REPO='layali', PATH='data/products.json', BRANCH='main';
+var data=null, sha=null, cur=-1, tok=localStorage.getItem('gh_panel_token_'+REPO)||'';
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function setStatus(el,msg,cls){var e=$(el);e.className='status '+(cls||'');e.textContent=msg}
+function authHeaders(){return tok?{'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json'}:{'Accept':'application/vnd.github+json'}}
+function apiUrl(){return 'https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/'+PATH}
+function b64enc(str){return btoa(unescape(encodeURIComponent(str)))}
+function b64dec(str){return decodeURIComponent(escape(atob(str.replace(/\n/g,''))))}
+
+function load(){
+  setStatus('#loadStatus','جارٍ تحميل المنتجات…');
+  fetch(apiUrl()+'?ref='+BRANCH,{headers:authHeaders(),cache:'no-store'})
+  .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+  .then(function(j){sha=j.sha;data=JSON.parse(b64dec(j.content));
+    if(!data.products)data.products=[];
+    setStatus('#loadStatus','تم التحميل من المستودع: '+data.products.length+' منتج · آخر تحديث '+new Date().toLocaleString('ar-EG'),'ok');
+    buildCats();render();})
+  .catch(function(e){setStatus('#loadStatus','فشل التحميل: '+e.message+' — لو المستودع خاص، حط المفتاح فوق.','bad')});
+}
+function buildCats(){
+  var s={};(data.products||[]).forEach(function(p){if(p.cat)s[p.cat]=1});
+  var sel=$('#catSel');sel.innerHTML='<option value="">كل الأقسام</option>'+Object.keys(s).map(function(c){return '<option>'+esc(c)+'</option>'}).join('');
+}
+function render(){
+  var q=($('#q').value||'').trim().toLowerCase(), cat=$('#catSel').value;
+  var list=(data.products||[]).map(function(p,i){return {p:p,i:i}}).filter(function(o){
+    if(cat&&o.p.cat!==cat)return false;
+    if(!q)return true;
+    return (o.p.name||'').toLowerCase().indexOf(q)>-1||String(o.p.id).indexOf(q)>-1;});
+  $('#count').textContent=(data.products||[]).length+' منتج';
+  $('#rows').innerHTML=list.map(function(o){
+    var p=o.p, img='assets/img/'+(p.img?p.img.split('/').pop():p.id+'.webp');
+    return '<tr><td><img src="'+esc(img)+'" alt="" loading="lazy" onerror="this.style.opacity=.2"></td>'+
+    '<td>'+esc((p.name||'').slice(0,70))+'<div class="status">'+esc(p.id)+'</div></td>'+
+    '<td>'+esc(p.price_egp)+'</td>'+
+    '<td>'+(p.hidden?'مخفي':'ظاهر')+'</td>'+
+    '<td><button class="ghost" data-i="'+o.i+'">تعديل</button></td></tr>'}).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('#rows button'),function(b){
+    b.onclick=function(){openEdit(+b.getAttribute('data-i'))}});
+}
+function openEdit(i){
+  cur=i;var p=data.products[i];
+  $('#editCard').classList.remove('hide');
+  $('#fName').value=p.name||'';$('#fPrice').value=p.price_egp||0;
+  $('#fCat').value=p.cat||'';$('#fSub').value=p.sub||'';
+  $('#fVis').value=p.hidden?'0':'1';$('#fDesc').value=p.desc||'';
+  setStatus('#saveStatus','');
+  $('#editCard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function save(){
+  if(cur<0)return;
+  if(!tok){setStatus('#saveStatus','محتاج مفتاح GitHub الأول عشان الحفظ يتم في المستودع فعلاً.','bad');return}
+  var p=data.products[cur];
+  p.name=$('#fName').value.trim();
+  var pr=parseFloat($('#fPrice').value); if(!isNaN(pr))p.price_egp=pr;
+  p.cat=$('#fCat').value.trim();p.sub=$('#fSub').value.trim();
+  p.desc=$('#fDesc').value;
+  if($('#fVis').value==='0')p.hidden=true;else delete p.hidden;
+  setStatus('#saveStatus','جارٍ الحفظ في المستودع…');
+  fetch(apiUrl(),{method:'PUT',headers:Object.assign(authHeaders(),{'Content-Type':'application/json'}),
+    body:JSON.stringify({message:'panel: update product '+p.id,content:b64enc(JSON.stringify(data,null,1)),sha:sha,branch:BRANCH})})
+  .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.message||('HTTP '+r.status));return j})})
+  .then(function(j){sha=j.content.sha;
+    return fetch(apiUrl()+'?ref='+BRANCH,{headers:authHeaders(),cache:'no-store'})
+      .then(function(r){return r.json()}).then(function(chk){
+        var back=JSON.parse(b64dec(chk.content)).products[cur];
+        var ok=back&&back.name===p.name;
+        setStatus('#saveStatus',(ok?'تم الحفظ واتأكدنا منه من المستودع ✓':'اتحفظ بس القراءة رجّعت حاجة تانية ✗')+'\n'+new Date().toLocaleString('ar-EG'),ok?'ok':'bad');
+      });})
+  .catch(function(e){setStatus('#saveStatus','فشل الحفظ: '+e.message,'bad')});
+  render();
+}
+$('#saveTok').onclick=function(){tok=$('#tok').value.trim();localStorage.setItem('gh_panel_token_'+REPO,tok);
+  setStatus('#authStatus',tok?'المفتاح محفوظ على الجهاز ده':'مفيش مفتاح');load()};
+$('#forgetTok').onclick=function(){tok='';localStorage.removeItem('gh_panel_token_'+REPO);$('#tok').value='';setStatus('#authStatus','تم مسح المفتاح')};
+$('#applyEdit').onclick=save;
+$('#cancelEdit').onclick=function(){$('#editCard').classList.add('hide');cur=-1};
+$('#reload').onclick=load;
+$('#q').oninput=render;$('#catSel').onchange=render;
+if(tok)$('#tok').value=tok;
+load();
+</script></body></html>
