@@ -160,7 +160,7 @@
     var rel = P.filter(function(x){return x.cat===p.cat && x.id!==p.id}).slice(0,4);
     $('#app').innerHTML =
       '<header class="top solid"><div class="wrap"><a class="brand" href="#/"><span class="brand-logo">'+(C.logo||'')+'</span></a>'
-      + '<nav class="nav"><a href="#/c/all">كل المنتجات</a><a class="cta-sm" href="'+wa(p)+'" target="_blank" rel="noopener">اطلب دلوقتي</a></nav></div></header>'
+      + '<nav class="nav"><a href="?only=grid">كل المنتجات</a><a class="cta-sm" href="'+wa(p)+'" target="_blank" rel="noopener">اطلب دلوقتي</a></nav></div></header>'
       + '<main class="wrap"><div class="pdp"><div class="shot"><img src="'+img(p)+'" alt="'+esc(p.name)+'"></div>'
       + '<div><h1>'+esc(p.name)+'</h1><div class="price">'+egp(p.price_egp)+'</div>'
       + (p.rating?'<div class="muted" style="color:var(--muted);font-size:14px;margin-top:6px">★ '+p.rating.toFixed(1)+(p.evals?' · '+p.evals+' طلب':'')+'</div>':'')
@@ -181,6 +181,7 @@
     var h = location.hash.replace(/^#/,'');
     var m = h.match(/^\/p\/([^?]+)/);
     if(m) return viewPDP(m[1]);
+    if(h.indexOf('/c/') === 0) return location.href = '?only=grid';
     if(h.indexOf('terms') === 0) return location.href = 'terms.html';
     viewHome();
   }
