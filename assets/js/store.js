@@ -22,16 +22,6 @@
     for(var i=1;i<=5;i++){ out += (f>=i?'★':(f>=i-0.5?'⯪':'☆')); }
     return out;
   }
-  function merchantUrl(p){
-    if(p.merchant_url) return p.merchant_url;
-    var a = C.affiliate || {};
-    var base = (a.itemBase || 'https://www.aliexpress.com/item/') + p.id + '.html';
-    if(a.tag){
-      var sep = base.indexOf('?')>-1?'&':'?';
-      base += sep + (a.param || 'aff_short_key') + '=' + encodeURIComponent(a.tag);
-    }
-    return base;
-  }
 
   /* ---------- order lane (WhatsApp + phone) ---------- */
   function phoneE164(){ return C.phone || '201159476566'; }
@@ -218,7 +208,6 @@
   }
 
   function buyBlock(p){
-    var aff = merchantUrl(p);
     return '<div class="orderbox" style="display:flex;flex-direction:column;gap:10px;margin-top:6px">'+
       '<a class="btn primary buy" id="buy" href="'+esc(waOrderUrl(p))+'" target="_blank" rel="noopener">اطلب دلوقتي على واتساب</a>'+
       '<a class="btn" href="tel:+'+esc(phoneE164())+'" style="text-align:center">اتصل بينا: <span dir="ltr" style="unicode-bidi:isolate;display:inline-block">'+esc(phoneShow())+'</span></a>'+
