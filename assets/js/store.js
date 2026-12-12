@@ -16,7 +16,7 @@
   function rtBlock(p){ if(!p.rating) return ''; return '<div class="rt"><span class="stars">'+stars(p.rating)+'</span> '+p.rating.toFixed(1)+(p.evals?' · '+p.evals+' طلب':'')+'</div>'; }
   function pdpRt(p){ if(!p.rating) return ''; return '<div class="rt" style="font-size:13px"><span class="stars">'+stars(p.rating)+'</span> '+p.rating.toFixed(1)+' من 5 · '+p.evals+' تقييم'+(p.sold?' · '+esc(p.sold):'')+'</div>'; }
   function reviewsBlock(p){ if(!p.rating) return ''; return '<div class="reviews"><div style="display:flex;gap:14px;align-items:center"><div class="big">'+p.rating.toFixed(1)+'</div><div><div class="stars" style="font-size:17px">'+stars(p.rating)+'</div><div class="sub">تقييم العملاء'+(p.evals?' · '+p.evals+' طلب':'')+'</div></div></div><div class="bar"><i style="width:'+Math.round(p.rating/5*100)+'%"></i></div><p class="note" style="margin-top:12px">تقييم العملاء على المنتج.</p></div>'; }
-  function imgSrc(p,small){ if(p.img && /^https?:/.test(p.img)) return p.img; var f=String(p.img||'').split('/').pop(); if(!f) return ''; return 'assets/img/'+f.replace(/\.webp$/,'')+(small?'-s':'')+'.webp'; }
+  function imgSrc(p,small){ if(p.img && /^https?:/.test(p.img)) return p.img; var f=String(p.img||'').split('/').pop(); if(!f) return ''; return 'assets/img/'+f.replace(/\.webp$/,'')+''+'.webp'; }
   function stars(r){
     var f = Math.round(r*2)/2, out='';
     for(var i=1;i<=5;i++){ out += (f>=i?'★':(f>=i-0.5?'⯪':'☆')); }
