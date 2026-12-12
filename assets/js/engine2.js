@@ -186,7 +186,7 @@
   }
 
   fetch('data/products.json').then(function(r){return r.json()}).then(function(d){
-    P = (d.products||d||[]).map(function(p){ p.price_egp = +p.price_egp; p.rating = +p.rating||0; p.evals = +p.evals||0; return p; });
+    P = (d.products||d||[]).filter(function(p){return !p.hidden}).map(function(p){ p.price_egp = +p.price_egp; p.rating = +p.rating||0; p.evals = +p.evals||0; return p; });
     HERO = d.hero || [];
     addEventListener('hashchange', route);
     if(location.search.indexOf('only=grid') > -1){
