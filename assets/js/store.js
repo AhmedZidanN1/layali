@@ -170,7 +170,10 @@
     var items = PROD.filter(inCat);
     var featured = HERO.length
       ? HERO.map(function(id){return items.filter(function(p){return p.id===id})[0]}).filter(Boolean)
-      : items.slice(0,3);
+      : [];
+    if(featured.length < 3){
+      items.forEach(function(p){ if(featured.length < 3 && featured.indexOf(p) < 0) featured.push(p); });
+    }
     var deck = items.slice(4,7);
     var top = items.slice(0,12);
     var subs = {};
