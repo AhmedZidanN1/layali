@@ -93,7 +93,7 @@
   }
 
   function viewHome(){
-    var feats = P.slice(0, 10);
+    var feats = P.slice(1, 11);
     var hero = P.filter(function(p){return p.id === HERO[0]})[0] || P[0];
     document.title = (C.name||'') + ' — ' + (C.tagline||'');
     $('#app').innerHTML =
