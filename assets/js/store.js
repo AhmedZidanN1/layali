@@ -302,7 +302,7 @@
   }
   window.addEventListener('hashchange',route);
 
-  fetch('data/products.json').then(function(r){return r.json()}).then(function(d){
+  fetch('data/products.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
     PROD = d.products; HERO = (d.hero||[]);
     document.title = C.name + ' — ' + C.tagline;
     route();
