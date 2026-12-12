@@ -26,7 +26,7 @@ td img{width:42px;height:42px;object-fit:cover;border-radius:8px;background:#000
 </style></head><body>
 <header><h1>لوحة تحكم لَيالي</h1><span id="count" class="status"></span>
 <span style="flex:1"></span>
-<a href="./" class="status">← المتجر</a></header>
+<a id="storeLink" href="#" class="status">← المتجر</a></header>
 <div class="wrap">
 
 <div class="card" id="authCard">
@@ -77,6 +77,7 @@ td img{width:42px;height:42px;object-fit:cover;border-radius:8px;background:#000
 var OWNER='ahmedzidann1', REPO='layali', PATH='data/products.json', BRANCH='main';
 var data=null, sha=null, cur=-1, tok=localStorage.getItem('gh_panel_token_sooq')||localStorage.getItem('gh_panel_token_'+REPO)||'';
 var $=function(s){return document.querySelector(s)};
+document.addEventListener('DOMContentLoaded',function(){var l=document.getElementById('storeLink');if(l)l.href='https://ahmedzidann1.github.io/'+REPO+'/';});
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function setStatus(el,msg,cls){var e=$(el);e.className='status '+(cls||'');e.textContent=msg}
 function authHeaders(){return tok?{'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json'}:{'Accept':'application/vnd.github+json'}}
@@ -106,7 +107,7 @@ function render(){
     return (o.p.name||'').toLowerCase().indexOf(q)>-1||String(o.p.slug).indexOf(q)>-1;});
   $('#count').textContent=(data.products||[]).length+' منتج';
   $('#rows').innerHTML=list.map(function(o){
-    var p=o.p, img='assets/img/'+(p.img?p.img.split('/').pop():p.slug+'.webp');
+    var p=o.p, base='https://ahmedzidann1.github.io/'+REPO+'/', img=base+'assets/img/'+(p.img?p.img.split('/').pop():p.slug+'.webp');
     return '<tr><td><img src="'+esc(img)+'" alt="" loading="lazy" onerror="this.style.opacity=.2"></td>'+
     '<td>'+esc((p.name||'').slice(0,70))+'<div class="status">'+esc(p.slug)+'</div></td>'+
     '<td>'+esc(p.price_egp)+'</td>'+
