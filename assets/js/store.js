@@ -16,7 +16,7 @@
   function rtBlock(p){ if(!p.rating) return ''; return '<div class="rt"><span class="stars">'+stars(p.rating)+'</span> '+p.rating.toFixed(1)+(p.evals?' · '+p.evals+' طلب':'')+'</div>'; }
   function pdpRt(p){ if(!p.rating) return ''; return '<div class="rt" style="font-size:13px"><span class="stars">'+stars(p.rating)+'</span> '+p.rating.toFixed(1)+' من 5 · '+p.evals+' تقييم'+(p.sold?' · '+esc(p.sold):'')+'</div>'; }
   function reviewsBlock(p){ if(!p.rating) return ''; return '<div class="reviews"><div style="display:flex;gap:14px;align-items:center"><div class="big">'+p.rating.toFixed(1)+'</div><div><div class="stars" style="font-size:17px">'+stars(p.rating)+'</div><div class="sub">تقييم العملاء'+(p.evals?' · '+p.evals+' طلب':'')+'</div></div></div><div class="bar"><i style="width:'+Math.round(p.rating/5*100)+'%"></i></div><p class="note" style="margin-top:12px">تقييم العملاء على المنتج.</p></div>'; }
-  function imgSrc(p,small){ if(p.img && /^https?:/.test(p.img)) return p.img; return 'assets/img/'+p.id+(small?'-s':'')+'.webp'; }
+  function imgSrc(p,small){ if(p.img && /^https?:/.test(p.img)) return p.img; var f=String(p.img||'').split('/').pop(); if(!f) return ''; return 'assets/img/'+f.replace(/\.webp$/,'')+(small?'-s':'')+'.webp'; }
   function stars(r){
     var f = Math.round(r*2)/2, out='';
     for(var i=1;i<=5;i++){ out += (f>=i?'★':(f>=i-0.5?'⯪':'☆')); }
@@ -30,10 +30,10 @@
     var h = location.hash.replace(/^#/,''); var m = h.match(/^\/p\/([^?]+)/);
     if(!m) return null;
     var id = decodeURIComponent(m[1]);
-    return PROD.filter(function(x){return x.id===id})[0] || null;
+    return PROD.filter(function(x){return x.slug===id})[0] || null;
   }
   function orderRef(p){
-    return 'SOQ-' + String(C.slug||'EG').toUpperCase() + '-' + String(p.id).slice(-6);
+    return 'SOQ-' + String(C.slug||'EG').toUpperCase() + '-' + String(p.slug).slice(-6);
   }
   function orderText(p){
     var sz = ($('#sizes .chip[aria-pressed="true"]')||{}).textContent || '';
@@ -147,7 +147,7 @@
     var eager = CARDN <= 6;
     var off = p.was_egp && p.was_egp > p.price_egp ? '<s>'+egp(p.was_egp)+'</s>' : '';
     var badge = p.discount>=30 ? '<span class="badge">-'+p.discount+'%</span>' : '';
-    return '<a class="card" href="p/'+p.id+'.html">'+badge+
+    return '<a class="card" href="p/'+p.slug+'.html">'+badge+
       '<div class="ph"><img src="'+imgSrc(p,1)+'" alt="'+esc(p.name)+'" loading="'+((CARDN<=6)?'eager':'lazy')+'" decoding="async" width="450" height="600" onerror="this.parentNode.classList.add(\'noimg\')"></div>'+
       '<div class="meta"><h3 class="nm">'+esc(shortName(p.name))+'</h3>'+
       '<div class="pr"><b>'+egp(p.price_egp)+'</b>'+off+'</div>'+
@@ -158,7 +158,7 @@
   function viewHome(){ CARDN=0;
     var items = PROD.filter(inCat);
     var featured = HERO.length
-      ? HERO.map(function(id){return items.filter(function(p){return p.id===id})[0]}).filter(Boolean)
+      ? HERO.map(function(id){return items.filter(function(p){return p.slug===id})[0]}).filter(Boolean)
       : [];
     if(featured.length < 3){
       items.forEach(function(p){ if(featured.length < 3 && featured.indexOf(p) < 0) featured.push(p); });
@@ -216,11 +216,11 @@
       '</div>';
   }
   function viewProduct(id){
-    var p = PROD.filter(function(x){return x.id===id})[0];
+    var p = PROD.filter(function(x){return x.slug===id})[0];
     if(!p) return '<section><div class="wrap"><h2>المنتج مش موجود</h2><p><a href="#/">ارجع للرئيسية</a></p></div></section>';
     var sizes = (p.sizes||[]).map(function(s){return '<button class="chip" type="button" data-size="'+esc(s)+'">'+esc(s)+'</button>'}).join('');
     var colors = (p.colors||[]).map(function(c){return '<button class="chip" type="button" data-color="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
-    var rel = PROD.filter(function(x){return x.cat===p.cat && x.id!==p.id}).slice(0,6);
+    var rel = PROD.filter(function(x){return x.cat===p.cat && x.slug!==p.slug}).slice(0,6);
     return '<section style="padding-top:24px"><div class="wrap"><div class="pdp">'+
       '<div><div class="shot" id="shot"><img src="'+imgSrc(p,0)+'" alt="'+esc(p.name)+'" width="900" height="1200"></div>'+
       '<p class="note" style="margin-top:10px">دوس على الصورة تكبّرها</p></div>'+

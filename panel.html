@@ -103,12 +103,12 @@ function render(){
   var list=(data.products||[]).map(function(p,i){return {p:p,i:i}}).filter(function(o){
     if(cat&&o.p.cat!==cat)return false;
     if(!q)return true;
-    return (o.p.name||'').toLowerCase().indexOf(q)>-1||String(o.p.id).indexOf(q)>-1;});
+    return (o.p.name||'').toLowerCase().indexOf(q)>-1||String(o.p.slug).indexOf(q)>-1;});
   $('#count').textContent=(data.products||[]).length+' منتج';
   $('#rows').innerHTML=list.map(function(o){
-    var p=o.p, img='assets/img/'+(p.img?p.img.split('/').pop():p.id+'.webp');
+    var p=o.p, img='assets/img/'+(p.img?p.img.split('/').pop():p.slug+'.webp');
     return '<tr><td><img src="'+esc(img)+'" alt="" loading="lazy" onerror="this.style.opacity=.2"></td>'+
-    '<td>'+esc((p.name||'').slice(0,70))+'<div class="status">'+esc(p.id)+'</div></td>'+
+    '<td>'+esc((p.name||'').slice(0,70))+'<div class="status">'+esc(p.slug)+'</div></td>'+
     '<td>'+esc(p.price_egp)+'</td>'+
     '<td>'+(p.hidden?'مخفي':'ظاهر')+'</td>'+
     '<td><button class="ghost" data-i="'+o.i+'">تعديل</button></td></tr>'}).join('');
@@ -135,7 +135,7 @@ function save(){
   if($('#fVis').value==='0')p.hidden=true;else delete p.hidden;
   setStatus('#saveStatus','جارٍ الحفظ في المستودع…');
   fetch(apiUrl(),{method:'PUT',headers:Object.assign(authHeaders(),{'Content-Type':'application/json'}),
-    body:JSON.stringify({message:'panel: update product '+p.id,content:b64enc(JSON.stringify(data,null,1)),sha:sha,branch:BRANCH})})
+    body:JSON.stringify({message:'panel: update product '+p.slug,content:b64enc(JSON.stringify(data,null,1)),sha:sha,branch:BRANCH})})
   .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.message||('HTTP '+r.status));return j})})
   .then(function(j){sha=j.content.sha;
     return fetch(apiUrl()+'?ref='+BRANCH,{headers:authHeaders(),cache:'no-store'})
