@@ -34,9 +34,7 @@
     '</div>';
   var host = cta.parentNode;
   host.insertBefore(wrap, cta.nextSibling);
-  cta.textContent = 'اطلب دلوقتي على واتساب';
-  cta.setAttribute('href','#order');
-  cta.removeAttribute('target');
+  cta.style.display = 'none';
   function q(id){ return document.getElementById(id); }
   function money(n){ return n.toLocaleString('en-US'); }
   function total(){ var qn = Math.max(1, parseInt(q('o-qty').value,10)||1); q('o-total').textContent = priceNum? ('الإجمالي: '+money(priceNum*qn)+' ج.م') : ''; }
