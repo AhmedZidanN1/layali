@@ -326,3 +326,6 @@ if(location.search.indexOf("static")>-1){var _n=0;var _t=setInterval(function(){
 
 /* deck-eager */
 setTimeout(function(){$$(".showcase .deck img").forEach(function(im){if(im.loading==="lazy"){im.loading="eager";im.src=im.src;}})},400);
+
+/* hero-eager */
+setTimeout(function(){$$(".hero-card img,.rail .card img,.showcase .deck img").forEach(function(im){if(im.loading==="lazy"||!im.complete){im.loading="eager";var s=im.getAttribute("src");im.setAttribute("src",s);}})},300);
