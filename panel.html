@@ -30,7 +30,7 @@ td img{width:42px;height:42px;object-fit:cover;border-radius:8px;background:#000
 <div class="wrap">
 
 <div class="card" id="authCard">
-  <label for="tok">مفتاح GitHub (صلاحية تعديل المستودع فقط، بيتخزن على الجهاز ده ومش بيتبعت لأي حد)</label>
+  <label for="tok">مفتاح GitHub (صلاحية تعديل المستودع فقط، بيتخزن على الجهاز ده ومش بيتبعت لأي حد) — مفتاح واحد كفاية لكل الأربعتاشر متجر، مش لازم تحطه في كل متجر لوحده</label>
   <div class="row">
     <input id="tok" type="password" placeholder="github_pat_..." autocomplete="off">
     <button id="saveTok">حفظ المفتاح</button>
@@ -75,7 +75,7 @@ td img{width:42px;height:42px;object-fit:cover;border-radius:8px;background:#000
 </div>
 <script>
 var OWNER='ahmedzidann1', REPO='layali', PATH='data/products.json', BRANCH='main';
-var data=null, sha=null, cur=-1, tok=localStorage.getItem('gh_panel_token_'+REPO)||'';
+var data=null, sha=null, cur=-1, tok=localStorage.getItem('gh_panel_token_sooq')||localStorage.getItem('gh_panel_token_'+REPO)||'';
 var $=function(s){return document.querySelector(s)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function setStatus(el,msg,cls){var e=$(el);e.className='status '+(cls||'');e.textContent=msg}
@@ -147,9 +147,9 @@ function save(){
   .catch(function(e){setStatus('#saveStatus','فشل الحفظ: '+e.message,'bad')});
   render();
 }
-$('#saveTok').onclick=function(){tok=$('#tok').value.trim();localStorage.setItem('gh_panel_token_'+REPO,tok);
+$('#saveTok').onclick=function(){tok=$('#tok').value.trim();localStorage.setItem('gh_panel_token_sooq',tok);
   setStatus('#authStatus',tok?'المفتاح محفوظ على الجهاز ده':'مفيش مفتاح');load()};
-$('#forgetTok').onclick=function(){tok='';localStorage.removeItem('gh_panel_token_'+REPO);$('#tok').value='';setStatus('#authStatus','تم مسح المفتاح')};
+$('#forgetTok').onclick=function(){tok='';localStorage.removeItem('gh_panel_token_sooq');localStorage.removeItem('gh_panel_token_'+REPO);$('#tok').value='';setStatus('#authStatus','تم مسح المفتاح')};
 $('#applyEdit').onclick=save;
 $('#cancelEdit').onclick=function(){$('#editCard').classList.add('hide');cur=-1};
 $('#reload').onclick=load;
