@@ -111,7 +111,7 @@
       '<header class="top"><div class="wrap">'
       + '<a class="brand" href="#/"><span class="brand-logo">'+(C.logo||esc(C.name||''))+'</span></a>'
       + '<nav class="nav"><a href="#c/all">المنتجات</a><a href="#new">الجديد</a><a href="#terms">الشروط</a>'
-      + '<a class="cta-sm" href="tel:+'+(C.phone||'201159476566')+'">اتصل بينا</a></nav></div></header>'
+      + '<a class="wa" href="https://wa.me/'+(C.phone||'201159476566')+'" target="_blank" rel="noopener">واتساب</a><a class="cta-sm" href="tel:+'+(C.phone||'201159476566')+'">اتصل بينا</a></nav></div></header>'
       + '<section class="hero"><div class="hero-bg"><img src="'+img(hero)+'" alt=""></div><div class="wrap">'
       + '<div><span class="eyebrow">'+(esc(C.tagline||'تشكيلة جديدة'))+'</span>'
       + '<h1 class="display">'+titleHTML(C.heroTitle||'لبسك يحكي عنك')+'</h1>'
