@@ -124,7 +124,7 @@
       '<a class="brand" href="#/" aria-label="'+esc(C.name)+'"><span class="brand-logo">'+(C.logo||esc(C.name))+'</span></a>'+
       '<nav class="nav">'+
         (C.nav||[]).map(function(n){return '<a href="'+n.href+'">'+esc(n.label)+'</a>'}).join('')+
-        '<a class="cta" href="#/c/all">اتسوق دلوقتي</a>'+
+        '<a class="wa" href="https://wa.me/'+phoneE164()+'" target="_blank" rel="noopener">واتساب</a>'+'<a class="cta" href="#/c/all">اتسوق دلوقتي</a>'+
       '</nav></div></header>';
   }
   function footer(){
