@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /panel.html
 
 Sitemap: https://ahmedzidann1.github.io/layali/sitemap.xml
