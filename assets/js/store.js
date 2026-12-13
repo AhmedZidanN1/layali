@@ -177,14 +177,14 @@
       '<div class="hero-cards">'+featured.map(function(p){
         return '<div class="hero-card"><img src="'+imgSrc(p,1)+'" alt="'+esc(p.name)+'" loading="eager" decoding="async"></div>'}).join('')+
       '</div></div></div>'+
-      '<section><div class="wrap"><div class="sec-h"><div><h2>الأكثر طلبًا</h2><p>'+items.length+' قطعة متاحة دلوقتي · أسعار بالجنيه المصري</p></div><a href="#/c/all">كل حاجة ←</a></div>'+
+      '<section><div class="wrap"><div class="sec-h"><div><h2>الأكثر طلبًا</h2><p>'+items.length+' منتج متاح دلوقتي · أسعار بالجنيه المصري</p></div><a href="#/c/all">كل حاجة ←</a></div>'+
       rail(top.slice(0,8))+'</div></section>'+
       '<section class="showcase"><div class="pin"><div class="deck">'+deck.map(function(p){
         return '<div class="sh"><img src="'+imgSrc(p,0)+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async"></div>'}).join('')+
       '</div><div class="cap">حرّك لتحت وشوف القطع بتلف قدامك</div></div></section>'+
       '<section><div class="wrap"><div class="sec-h"><div><h2>اتفرج بالقسم</h2><p>اختار اللي يناسبك</p></div></div><div class="chips">'+subChips+'</div></div></section>'+
       '<section style="padding-top:0"><div class="wrap"><div class="sec-h"><div><h2>وصل حديثًا</h2><p>قطع مختارة بذوق</p></div></div>'+
-      '<div class="grid">'+items.slice(6,18).map(card).join('')+'</div></div></section>';
+      '<div class="grid">'+items.map(card).join('')+'</div></div></section>';
   }
 
   function viewCatalog(params){ CARDN=0;
@@ -201,7 +201,7 @@
     var sorts = [['pop','الأكثر طلبًا'],['low','الأرخص'],['high','الأغلى']].map(function(s){
       return '<a class="chip" href="#/c/all?s='+encodeURIComponent(sub||'')+'&sort='+s[0]+'" '+(sort===s[0]?'aria-pressed="true"':'')+'>'+s[1]+'</a>'}).join('');
     return '<section style="padding-top:34px"><div class="wrap">'+
-      '<div class="sec-h"><div><h2>'+(sub?esc(sub):'كل المنتجات')+'</h2><p>'+items.length+' قطعة</p></div></div>'+
+      '<div class="sec-h"><div><h2>'+(sub?esc(sub):'كل المنتجات')+'</h2><p>'+items.length+' منتج</p></div></div>'+
       '<div class="chips" style="margin-bottom:14px">'+chips+'</div>'+
       '<div class="chips" style="margin-bottom:26px">'+sorts+'</div>'+
       '<div class="grid">'+items.map(card).join('')+'</div></div></section>';
