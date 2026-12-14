@@ -52,3 +52,30 @@
   }
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* ==== fonts + wordmark + section motion ==== */
+(function(){
+  if(!document.getElementById('gfont')){
+    var p=document.createElement('link');p.rel='preconnect';p.href='https://fonts.gstatic.com';p.crossOrigin='anonymous';document.head.appendChild(p);
+    var l=document.createElement('link');l.id='gfont';l.rel='stylesheet';
+    l.href='https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Reem+Kufi:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&family=Inter:wght@400;500;600&display=swap';
+    document.head.appendChild(l);
+  }
+  var WM='<span class="wm" style="display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;gap:3px"><b style="font-family:\'Playfair Display\',Georgia,serif;font-style:italic;font-weight:700;font-size:30px;line-height:1;letter-spacing:.4px;display:block">Layali</b><em style="font-family:\'Reem Kufi\',Tajawal,sans-serif;font-style:normal;font-weight:600;font-size:15px;line-height:1.15;display:block;opacity:.9">لَيالي</em></span>';
+  function swap(){
+    var n=document.querySelectorAll('.brand-logo img, .brand-logo svg');
+    for(var i=0;i<n.length;i++){ n[i].outerHTML=WM; }
+  }
+  window.__wmSwap=swap;
+  if(document.readyState!=='loading') swap(); else document.addEventListener('DOMContentLoaded',swap);
+  addEventListener('hashchange',function(){setTimeout(swap,60)});
+  setInterval(swap,900);
+  var V=['a','b','c','d'];
+  function mv(){
+    var s=document.querySelectorAll('.sec');
+    for(var i=0;i<s.length;i++){ if(s[i].dataset.mv) continue; s[i].dataset.mv='1'; s[i].classList.add('mv-'+V[i%4]); }
+  }
+  if(document.readyState!=='loading') mv(); else document.addEventListener('DOMContentLoaded',mv);
+  addEventListener('hashchange',function(){setTimeout(mv,80)});
+  setInterval(mv,900);
+})();

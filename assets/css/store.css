@@ -198,3 +198,30 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 @media(max-width:560px){.brand-logo img{height:30px!important}}
 @media (prefers-reduced-motion: reduce){.brand-logo img{animation:none}}
 /* --- end brand wordmark --- */
+
+/* ==== typography v3 ==== */
+:root{--t-disp:clamp(30px,5.2vw,46px);--t-h1:clamp(24px,3.6vw,34px);--t-h2:clamp(19px,2.4vw,24px);--t-body:16px;--t-sm:13.5px;--lh-ar:1.9}
+body{font-family:"Tajawal","Almarai",system-ui,sans-serif;font-size:var(--t-body);line-height:var(--lh-ar);letter-spacing:0}
+h1,h2,h3,h4{font-family:"Reem Kufi","Tajawal",sans-serif;line-height:1.38;letter-spacing:0}
+.hero h1{font-size:var(--t-disp);line-height:1.24}
+.sec h2,h2{font-size:var(--t-h2)}
+p,li{line-height:var(--lh-ar)}
+.tag,.meta,.sub,small,.chip{font-size:var(--t-sm);line-height:1.7}
+.price,.num,.card .price{font-family:"Inter","Tajawal",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0}
+.brand{font-family:"Playfair Display",Georgia,serif}
+/* wordmark */
+.wm{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;gap:3px;text-align:center}
+.wm b{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;font-size:clamp(22px,3.2vw,30px);letter-spacing:.4px;line-height:1;display:block}
+.wm em{font-family:"Reem Kufi","Tajawal",sans-serif;font-style:normal;font-weight:600;font-size:clamp(12px,1.5vw,15px);line-height:1.15;display:block;opacity:.9;letter-spacing:0}
+.hdr .wm b{font-size:clamp(23px,3.3vw,31px)}
+.hdr .wm em{font-size:clamp(12.5px,1.6vw,16px)}
+@media(max-width:640px){.hdr .wm b{font-size:24px}.hdr .wm em{font-size:13px}.hdr .wm{gap:2px}}
+/* one distinct motion per section, cycling a->b->c->d */
+.sec{transition:opacity .75s cubic-bezier(.2,.8,.2,1),transform .85s cubic-bezier(.2,.8,.2,1),clip-path .95s cubic-bezier(.2,.8,.2,1);will-change:opacity,transform}
+.sec.mv-a{opacity:0;transform:translateY(38px)}
+.sec.mv-b{opacity:0;transform:translateX(34px)}
+.sec.mv-c{opacity:0;transform:scale(.94)}
+.sec.mv-d{opacity:0;clip-path:inset(0 0 100% 0)}
+.sec.mv-a.in,.sec.mv-b.in,.sec.mv-c.in{opacity:1;transform:none}
+.sec.mv-d.in{opacity:1;clip-path:inset(0 0 0 0)}
+.sec.mv-a.in > *,.sec.mv-b.in > *,.sec.mv-c.in > *,{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
