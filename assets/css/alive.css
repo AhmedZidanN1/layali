@@ -18,3 +18,9 @@
 .az-stag>*{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .az-stag.in>*{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.az-io,.az-stag>*{opacity:1!important;transform:none!important;clip-path:none!important}}
+
+/* wordmark must never be clipped by the mark box */
+.st-mark{overflow:visible!important;height:auto!important;max-height:none!important;min-height:0!important;display:flex!important;align-items:center;justify-content:center;padding:.15em 0}
+.st-mark .azw{width:auto;max-width:92vw}
+.brand,.brand-logo,.hdr{overflow:visible}
+.hdr{overflow-x:clip}
