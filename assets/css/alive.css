@@ -24,3 +24,10 @@
 .st-mark .azw{width:auto;max-width:92vw}
 .brand,.brand-logo,.hdr{overflow:visible}
 .hdr{overflow-x:clip}
+
+/* hero mark via pseudo elements: survives the store layer re-rendering .st-mark */
+.st-mark{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;position:relative;overflow:visible!important;height:auto!important}
+.st-mark > *{display:none!important}
+.st-mark::before{content:"Layali";display:block;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(42px,7.6vw,80px);line-height:1;letter-spacing:.5px;color:inherit}
+.st-mark::after{content:"لَيالي";display:block;font-family:"Reem Kufi",Tajawal,sans-serif;font-weight:600;font-size:clamp(18px,2.7vw,27px);line-height:1.5;padding-bottom:.06em;text-align:center;color:inherit;opacity:.95}
+@media(max-width:640px){.st-mark::before{font-size:clamp(34px,11vw,52px)}.st-mark::after{font-size:16px}}
