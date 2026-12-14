@@ -77,11 +77,11 @@ body { transition: background-color .7s var(--st-ease), color .7s var(--st-ease)
 /* ---------- deconstruction stage ---------- */
 .st-decon { position: relative; height: 210vh; background: #0d0c0b; color: var(--st-paper); }
 .st-pin { position: sticky; top: 0; height: 100vh; display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); align-items: center; gap: 4vw; padding: 0 6vw; --p: 0; }
-.st-bands { position: relative; height: 62vh; perspective: 1200px; transform-style: preserve-3d; }
+.st-bands { position: relative; height: 62vh; --bh: 62vh; perspective: 1200px; transform-style: preserve-3d; }
 .st-band { position: absolute; left: 0; right: 0; height: calc(100% / 6); top: calc(var(--i) * (100% / 6)); overflow: hidden;
   transform: translate3d(calc(var(--i) * var(--p) * 14px - var(--p) * 26px), calc((var(--i) - 2.5) * var(--p) * 34px), calc(var(--p) * var(--i) * 22px)) rotateY(calc(var(--p) * -9deg)) rotateZ(calc((var(--i) - 2.5) * var(--p) * 1.1deg));
   transition: transform .06s linear; box-shadow: 0 calc(var(--p) * 18px) calc(var(--p) * 34px) rgba(0,0,0,calc(var(--p) * .55)); }
-.st-band img { position: absolute; left: 0; width: 100%; height: 62vh; top: calc(var(--i) * -1 * (100% / 6)); object-fit: contain; }
+.st-band img { position: absolute; left: 0; width: 100%; height: var(--bh); top: calc(var(--i) * -1 * var(--bh) / 6); object-fit: contain; }
 .st-dcopy h2 { font-size: clamp(20px, 2.4vw, 30px); line-height: 1.5; margin: 12px 0 10px; }
 .st-kick { font-size: 12px; letter-spacing: .22em; color: var(--st-accent); }
 .st-pr { font-size: 22px; color: var(--st-accent); margin-bottom: 14px; }
@@ -131,8 +131,7 @@ html[data-motion] .st-anim.st-in { opacity: 1; transform: none; clip-path: inset
   .st-float { position: static; margin: 30px auto 0; transform: rotate(-2deg); width: 150px; }
   .st-decon { height: 190vh; }
   .st-pin { grid-template-columns: 1fr; gap: 18px; padding: 8vh 6vw; align-content: center; }
-  .st-bands { height: 40vh; }
-  .st-band img { height: 40vh; }
+  .st-bands { height: 40vh; --bh: 40vh; }
   .st-cats { padding: 52px 5vw 60px; }
   .st-strip { grid-auto-columns: minmax(132px, 1fr); }
 }
