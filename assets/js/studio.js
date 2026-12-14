@@ -192,11 +192,10 @@
   function inlineLogo(hero) {
     var box = $('.st-mark', hero);
     if (!box) return;
+    if (window.__AZWM && window.STORE) { box.innerHTML = window.__AZWM(window.STORE); return; }
     fetch('assets/img/logo.svg').then(function (r) { return r.text(); }).then(function (t) {
       if (!/^<svg/i.test(t.trim())) return;
       box.innerHTML = t;
-      var svg = box.querySelector('svg');
-      if (svg) { svg.removeAttribute('width'); svg.removeAttribute('height'); svg.setAttribute('aria-hidden', 'true'); }
     }).catch(function () {});
   }
 
