@@ -21,6 +21,18 @@
       if(b[j].querySelector('svg')||b[j].querySelector('img')||!b[j].querySelector('.azw')){ b[j].innerHTML=wm(); }
     }
   }
+
+  /* keep the drawn svg from coming back: watch the mark and the header */
+  function watch(){
+    if(!('MutationObserver' in window)) return;
+    var mo=new MutationObserver(function(){ swap(); });
+    ['.st-mark','.brand-logo'].forEach(function(sel){
+      document.querySelectorAll(sel).forEach(function(n){
+        if(n.dataset.azw2) return; n.dataset.azw2='1';
+        mo.observe(n,{childList:true,subtree:true});
+      });
+    });
+  }
   function choreo(){
     var all=document.querySelectorAll('section');
     secs=[];
@@ -72,10 +84,10 @@
       if(glow && y<innerHeight*2){ glow.style.transform='translate3d(0,'+(y*.18).toFixed(1)+'px,0) scale('+(1+Math.min(y,innerHeight)/innerHeight*.2).toFixed(3)+')'; }
     });
   }
-  function boot(){ swap(); choreo(); tilt(); onScroll(); }
+  function boot(){ swap(); watch(); choreo(); tilt(); onScroll(); }
   if(document.readyState!=='loading') boot(); else document.addEventListener('DOMContentLoaded',boot);
   addEventListener('scroll',onScroll,{passive:true});
   addEventListener('resize',function(){ mark=null; glow=null; },{passive:true});
-  addEventListener('hashchange',function(){ setTimeout(function(){ swap(); choreo(); tilt(); },120); });
-  setInterval(function(){ swap(); choreo(); },1200);
+  addEventListener('hashchange',function(){ setTimeout(function(){ swap(); watch(); choreo(); tilt(); },120); });
+  setInterval(function(){ swap(); watch(); choreo(); },700);
 })();
