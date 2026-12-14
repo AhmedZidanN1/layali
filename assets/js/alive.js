@@ -13,9 +13,13 @@
   var V=['a','b','c','d'], secs=[];
   function swap(){
     var m=document.querySelectorAll('.st-mark');
-    for(var i=0;i<m.length;i++){ if(m[i].dataset.azw) continue; m[i].dataset.azw='1'; m[i].innerHTML=wm(); m[i].setAttribute('aria-label',AR); }
+    for(var i=0;i<m.length;i++){
+      if(m[i].querySelector('svg')||m[i].querySelector('img')||!m[i].querySelector('.azw')){ m[i].innerHTML=wm(); m[i].setAttribute('aria-label',AR); }
+    }
     var b=document.querySelectorAll('.brand-logo');
-    for(var j=0;j<b.length;j++){ if(b[j].dataset.azw) continue; b[j].dataset.azw='1'; b[j].innerHTML=wm(); }
+    for(var j=0;j<b.length;j++){
+      if(b[j].querySelector('svg')||b[j].querySelector('img')||!b[j].querySelector('.azw')){ b[j].innerHTML=wm(); }
+    }
   }
   function choreo(){
     var all=document.querySelectorAll('section');
