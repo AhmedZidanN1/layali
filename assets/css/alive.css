@@ -25,3 +25,13 @@
 .brand,.brand-logo,.hdr{overflow:visible}
 .hdr{overflow-x:clip}
 
+
+/* hero mark pseudo v2: wins over the store layer that rebuilds .st-mark */
+.st-mark{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;height:auto!important;overflow:visible!important}
+.st-mark > *{display:none!important}
+.st-mark::before{content:"Layali"!important;display:block!important;font-family:"Playfair Display",Georgia,serif!important;font-style:italic!important;font-weight:700!important;font-size:clamp(42px,7.6vw,80px)!important;line-height:1!important;letter-spacing:.5px!important;color:inherit}
+.st-mark::after{content:"لَيالي"!important;display:block!important;font-family:"Reem Kufi",Tajawal,sans-serif!important;font-weight:600!important;font-size:clamp(18px,2.7vw,27px)!important;line-height:1.5!important;padding-bottom:.06em;text-align:center;color:inherit;opacity:.95}
+/* the same mark in the header of product pages, overriding their own type */
+.brand .azw,.brand-logo .azw{display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;line-height:1!important;gap:3px!important}
+.brand .azw b,.brand-logo .azw b{font-family:"Playfair Display",Georgia,serif!important;font-style:italic!important;font-weight:700!important;font-size:24px!important;letter-spacing:.4px!important;line-height:1!important;display:block!important}
+.brand .azw em,.brand-logo .azw em{font-family:"Reem Kufi",Tajawal,sans-serif!important;font-style:normal!important;font-weight:600!important;font-size:13px!important;line-height:1.5!important;display:block!important;opacity:.92!important}
