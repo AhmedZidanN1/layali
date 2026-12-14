@@ -78,6 +78,9 @@ body { transition: background-color .7s var(--st-ease), color .7s var(--st-ease)
 .st-decon { position: relative; height: 210vh; background: #0d0c0b; color: var(--st-paper); }
 .st-pin { position: sticky; top: 0; height: 100vh; display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); align-items: center; gap: 4vw; padding: 0 6vw; --p: 0; }
 .st-bands { position: relative; height: 62vh; --bh: 62vh; perspective: 1200px; transform-style: preserve-3d; }
+.st-bands::before { content: ''; position: absolute; inset: -8% -6%; z-index: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(56% 56% at 50% 48%, color-mix(in srgb, var(--st-accent) 30%, transparent) 0%, transparent 74%); filter: blur(28px); opacity: .85; }
+.st-band { z-index: 1; }
 .st-band { position: absolute; left: 0; right: 0; height: calc(100% / 6); top: calc(var(--i) * (100% / 6)); overflow: hidden;
   transform: translate3d(calc(var(--i) * var(--p) * 14px - var(--p) * 26px), calc((var(--i) - 2.5) * var(--p) * 34px), calc(var(--p) * var(--i) * 22px)) rotateY(calc(var(--p) * -9deg)) rotateZ(calc((var(--i) - 2.5) * var(--p) * 1.1deg));
   transition: transform .06s linear; box-shadow: 0 calc(var(--p) * 18px) calc(var(--p) * 34px) rgba(0,0,0,calc(var(--p) * .55)); }
@@ -134,7 +137,9 @@ html[data-motion] .st-anim.st-in { opacity: 1; transform: none; clip-path: inset
   .st-cta { margin-top: 22px; }
   .st-float { position: static; margin: 26px auto 0; transform: rotate(-2deg); width: 158px; }
   .st-decon { height: 190vh; }
-  .st-pin { grid-template-columns: 1fr; gap: 18px; padding: 8vh 6vw; align-content: center; }
+  .st-pin { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 8vh 6vw; align-content: center; }
+  .st-dcopy { min-width: 0; }
+  .st-dcopy h2, .st-dcopy p { overflow-wrap: anywhere; }
   .st-bands { height: 34vh; --bh: 34vh; }
   .st-dcopy h2 { font-size: 17px; line-height: 1.6; }
   .st-pr { font-size: 18px; }
