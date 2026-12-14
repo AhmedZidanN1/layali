@@ -192,11 +192,11 @@
   function inlineLogo(hero) {
     var box = $('.st-mark', hero);
     if (!box) return;
-    if (window.__AZWM && window.STORE) { box.innerHTML = window.__AZWM(window.STORE); return; }
-    fetch('assets/img/logo.svg').then(function (r) { return r.text(); }).then(function (t) {
-      if (!/^<svg/i.test(t.trim())) return;
-      box.innerHTML = t;
-    }).catch(function () {});
+    var C = window.STORE || {};
+    box.innerHTML = '<span class="azw" style="display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;line-height:1!important;gap:3px!important">' +
+      '<b style="display:block!important;font-family:\'Playfair Display\',Georgia,serif!important;font-style:italic!important;font-weight:700!important;font-size:clamp(42px,7.6vw,80px)!important;line-height:1!important;letter-spacing:.5px!important">' + (C.latin || '') + '</b>' +
+      '<em style="display:block!important;font-family:\'Reem Kufi\',Tajawal,sans-serif!important;font-style:normal!important;font-weight:600!important;font-size:clamp(18px,2.7vw,27px)!important;line-height:1.5!important;padding-bottom:.06em!important;opacity:.95!important">' + (C.name || '') + '</em>' +
+      '</span>';
   }
 
   function boot() {
