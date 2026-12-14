@@ -126,12 +126,20 @@ html[data-motion] .st-anim.st-in { opacity: 1; transform: none; clip-path: inset
 
 /* ---------- responsive ---------- */
 @media (max-width: 860px) {
-  .st-hero { min-height: 88vh; padding-top: 64px; }
-  .st-mark svg, .st-mark > img { height: 62px; max-width: 210px; }
-  .st-float { position: static; margin: 30px auto 0; transform: rotate(-2deg); width: 150px; }
+  .st-hero { min-height: 88vh; padding: 76px 18px 56px; flex-direction: column; }
+  .st-inner { width: 100%; max-width: 100%; }
+  .st-mark svg, .st-mark > img { height: 58px; max-width: 78vw; }
+  .st-ar { font-size: 22px; margin-top: 14px; }
+  .st-tag { font-size: 13.5px; margin-top: 6px; }
+  .st-cta { margin-top: 22px; }
+  .st-float { position: static; margin: 26px auto 0; transform: rotate(-2deg); width: 158px; }
   .st-decon { height: 190vh; }
   .st-pin { grid-template-columns: 1fr; gap: 18px; padding: 8vh 6vw; align-content: center; }
-  .st-bands { height: 40vh; --bh: 40vh; }
+  .st-bands { height: 34vh; --bh: 34vh; }
+  .st-dcopy h2 { font-size: 17px; line-height: 1.6; }
+  .st-pr { font-size: 18px; }
+  .st-dcopy p { font-size: 12.5px; line-height: 1.8; }
+  .st-cta-2 { margin-top: 16px; }
   .st-cats { padding: 52px 5vw 60px; }
   .st-strip { grid-auto-columns: minmax(132px, 1fr); }
 }
