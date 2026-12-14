@@ -58,7 +58,6 @@
         '<div class="st-lock">' +
           '<div class="st-mark" role="img" aria-label="' + esc(C.name || '') + '">'+(window.__AZWM?window.__AZWM(C):'')+'</div>' +
         '</div>' +
-        '<div class="st-ar">' + esc(C.name || '') + '</div>' +
         '<div class="st-tag">' + esc(C.tagline || '') + '</div>' +
         '<div class="st-chips" role="group" aria-label="ألوان المتجر">' +
           PAL.map(function (c, i) { return '<button class="st-chip" type="button" data-pal="' + i + '" style="--c:' + c + '" aria-label="لون ' + (i + 1) + '"><span></span></button>'; }).join('') +
