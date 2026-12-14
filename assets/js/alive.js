@@ -9,6 +9,7 @@
     l.href='https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Reem+Kufi:wght@500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&family=Inter:wght@400;500;600&display=swap';
     document.head.appendChild(l);
   }
+  window.__AZWM=function(C){var l=(C&&C.latin)||"",a=(C&&C.name)||"";return '<span class="azw" style="display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;gap:3px"><b style="font-family:\'Playfair Display\',Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(42px,7.6vw,80px);letter-spacing:.5px;line-height:1;display:block">'+l+'</b><em style="font-family:\'Reem Kufi\',Tajawal,sans-serif;font-style:normal;font-weight:600;font-size:clamp(18px,2.7vw,27px);line-height:1.5;padding-bottom:.06em;display:block;opacity:.95">'+a+'</em></span>'};
   function wm(cls){return '<span class="azw '+(cls||'')+'"><b>'+LAT+'</b><em>'+AR+'</em></span>'}
   var V=['a','b','c','d'], secs=[];
   function swap(){

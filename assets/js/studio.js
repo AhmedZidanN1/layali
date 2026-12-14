@@ -56,7 +56,7 @@
       '<div class="st-grid" aria-hidden="true"></div>' +
       '<div class="st-inner">' +
         '<div class="st-lock">' +
-          '<div class="st-mark" role="img" aria-label="' + esc(C.name || '') + '"><img src="assets/img/logo.svg" alt="" aria-hidden="true"></div>' +
+          '<div class="st-mark" role="img" aria-label="' + esc(C.name || '') + '">'+(window.__AZWM?window.__AZWM(C):'')+'</div>' +
         '</div>' +
         '<div class="st-ar">' + esc(C.name || '') + '</div>' +
         '<div class="st-tag">' + esc(C.tagline || '') + '</div>' +
