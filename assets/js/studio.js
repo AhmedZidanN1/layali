@@ -10,6 +10,7 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var C = window.STORE || {};
   var SLUG = C.slug || '';
+  var DECON_SLUG = "brown-thick-fur-sweater-v-neck";
   var DATA = null;
 
   var PALETTES = {
@@ -71,9 +72,10 @@
 
   /* ---------------- deconstruction stage ---------------- */
   function buildDecon(p) {
+    p = (DATA.filter(function (x) { return x.slug === DECON_SLUG; })[0]) || p;
     var BANDS = 6, bands = '';
     for (var i = 0; i < BANDS; i++) {
-      bands += '<div class="st-band" style="--i:' + i + '"><img src="' + imgOf(p) + '" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>';
+      bands += '<div class="st-band" style="--i:' + i + '"><img src="assets/img/decon.webp?v=2" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>';
     }
     var s = el('section', 'st-decon');
     s.innerHTML =

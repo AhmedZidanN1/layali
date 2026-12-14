@@ -81,7 +81,7 @@ body { transition: background-color .7s var(--st-ease), color .7s var(--st-ease)
 .st-band { position: absolute; left: 0; right: 0; height: calc(100% / 6); top: calc(var(--i) * (100% / 6)); overflow: hidden;
   transform: translate3d(calc(var(--i) * var(--p) * 14px - var(--p) * 26px), calc((var(--i) - 2.5) * var(--p) * 34px), calc(var(--p) * var(--i) * 22px)) rotateY(calc(var(--p) * -9deg)) rotateZ(calc((var(--i) - 2.5) * var(--p) * 1.1deg));
   transition: transform .06s linear; box-shadow: 0 calc(var(--p) * 18px) calc(var(--p) * 34px) rgba(0,0,0,calc(var(--p) * .55)); }
-.st-band img { position: absolute; left: 0; width: 100%; height: var(--bh); top: calc(var(--i) * -1 * var(--bh) / 6); object-fit: contain; }
+.st-band img { position: absolute; left: 0; width: 100%; height: var(--bh); top: calc(var(--i) * -1 * var(--bh) / 6); object-fit: contain; filter: drop-shadow(0 14px 26px rgba(0,0,0,.5)); }
 .st-dcopy h2 { font-size: clamp(20px, 2.4vw, 30px); line-height: 1.5; margin: 12px 0 10px; }
 .st-kick { font-size: 12px; letter-spacing: .22em; color: var(--st-accent); }
 .st-pr { font-size: 22px; color: var(--st-accent); margin-bottom: 14px; }
