@@ -195,7 +195,7 @@
     var C = window.STORE || {};
     box.innerHTML = '<span class="azw" style="display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;line-height:1!important;gap:3px!important">' +
       '<b style="display:block!important;font-family:\'Playfair Display\',Georgia,serif!important;font-style:italic!important;font-weight:700!important;font-size:clamp(42px,7.6vw,80px)!important;line-height:1!important;letter-spacing:.5px!important">' + (C.latin || '') + '</b>' +
-      '<em style="display:block!important;font-family:\'Reem Kufi\',Tajawal,sans-serif!important;font-style:normal!important;font-weight:600!important;font-size:clamp(18px,2.7vw,27px)!important;line-height:1.6!important;margin-top:6px!important;padding-bottom:8px!important;opacity:.95!important">' + (C.name || '') + '</em>' +
+      '<em style="display:block!important;font-family:\'Reem Kufi\',Tajawal,sans-serif!important;font-style:normal!important;font-weight:600!important;font-size:clamp(22px,3.6vw,38px)!important;font-weight:700!important;line-height:1.45!important;margin-top:2px!important;padding-bottom:6px!important;opacity:1!important">' + (C.name || '') + '</em>' +
       '</span>';
   }
 
