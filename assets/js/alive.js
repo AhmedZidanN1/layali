@@ -40,7 +40,7 @@
   }
   /* pointer tilt: only on cards whose transform is free */
   function tilt(){
-    if(matchMedia('(hover:none)').matches||reduce) return;
+    if(matchMedia('(pointer:coarse)').matches||reduce) return;
     var c=document.querySelectorAll('.card,.st-cats .st-row > *,.grid > a,.st-float');
     [].forEach.call(c,function(el){
       if(el.dataset.azt) return; el.dataset.azt='1';
