@@ -68,6 +68,10 @@
   }
   var tries=0;
   function boot(){
+    var ex=document.querySelectorAll('.az3d');
+    if(ex.length>1){ for(var i=ex.length-1;i>0;i--){ if(ex[i].parentNode) ex[i].parentNode.removeChild(ex[i]); } }
+    var sec0=document.querySelector('.az3d'), hero0=document.querySelector('.st-hero');
+    if(sec0 && hero0 && sec0.previousElementSibling!==hero0 && sec0.parentNode){ sec0.parentNode.removeChild(sec0); }
     if(document.querySelector('.az3d')) return;
     if(!document.querySelector('.st-hero')){ if(tries++<60) setTimeout(boot,250); return; }
     tries=0; build();
