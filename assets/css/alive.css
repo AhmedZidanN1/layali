@@ -41,3 +41,5 @@
 .st-mark{position:relative!important;z-index:6!important}
 .st-mark .azw{position:relative!important;z-index:7!important}
 .st-mark .azw em{position:relative!important;z-index:8!important;text-shadow:0 1px 0 rgba(0,0,0,0)}
+
+.st-mark .azw em{font-family:"Amiri","Reem Kufi",Tajawal,serif!important;font-size:clamp(24px,4vw,42px)!important;font-weight:700!important}
