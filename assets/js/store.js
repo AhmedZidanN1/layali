@@ -181,7 +181,7 @@
       rail(top.slice(0,8))+'</div></section>'+
       '<section class="showcase"><div class="pin"><div class="deck">'+deck.map(function(p){
         return '<div class="sh"><img src="'+imgSrc(p,0)+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async"></div>'}).join('')+
-      '</div><div class="cap">حرّك لتحت وشوف القطع بتلف قدامك</div></div></section>'+
+      '</div><div class="cap">حرّك لتحت وشوف المنتجات بتلف قدامك</div></div></section>'+
       '<section><div class="wrap"><div class="sec-h"><div><h2>اتفرج بالقسم</h2><p>اختار اللي يناسبك</p></div></div><div class="chips">'+subChips+'</div></div></section>'+
       '<section style="padding-top:0"><div class="wrap"><div class="sec-h"><div><h2>وصل حديثًا</h2><p>قطع مختارة بذوق</p></div></div>'+
       '<div class="grid">'+items.map(card).join('')+'</div></div></section>';
@@ -245,7 +245,7 @@
   }
 
   function viewTerms(){
-    var lead = 'إحنا بنختار القطع اللي بنعرضها ونحدد سعرها بالجنيه المصري. تقدر تطلب مننا على واتساب، وبنأكد التوفر والسعر والشحن قبل التنفيذ.';
+    var lead = 'إحنا بنختار المنتج اللي بنعرضه ونحدد سعره بالجنيه المصري. تقدر تطلب مننا على واتساب، وبنأكد التوفر والسعر والشحن قبل التنفيذ.';
     var how = '<p>دوس "اطلب دلوقتي على واتساب" — بتفتح محادثة واتساب معانا ورسالة جاهزة فيها اسم المنتج وسعره. كمّل المقاس واللون واسمك وعنوانك وابعت. بنرد عليك، نأكد التوفر والسعر النهائي والشحن حسب الدولة، وبعد كده ننفّذ الطلب ونبعتلك رقم التتبع. تقدر تكلّمنا بالتليفون على <span dir="ltr" style="unicode-bidi:isolate;display:inline-block">'+esc(phoneShow())+'</span>.</p>';
     var pay = '<p>الدفع كاش عند الاستلام، أو فودافون كاش / إنستاباي على الرقم اللي على صفحة «اتصل بنا». مفيش أي دفع بيتم على الموقع نفسه، ومش بنطلب منك أي بيانات كارت على الموقع.</p>';
     var price = '<p>السعر اللي على الموقع هو سعرنا بالجنيه المصري. لو حصل أي تغيير في السعر أو التوفر قبل تنفيذ الطلب بنبلّغك قبل ما نكمل.</p>';
