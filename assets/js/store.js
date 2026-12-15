@@ -227,7 +227,7 @@
       '<div>'+pdpRt(p)+
       '<h1>'+esc(p.name)+'</h1>'+
       '<div class="price">'+egp(p.price_egp)+(p.was_egp&&p.was_egp>p.price_egp?'<span class="was">'+egp(p.was_egp)+'</span>':'')+'</div>'+
-      '<div class="ship" style="margin-top:8px;font-size:14px;color:var(--muted)">الشحن ٦٠ ج.م · بيوصل ٣–٥ أيام عمل · مجاني فوق ١٬٥٠٠ ج.م · بره مصر ٤٥٠ ج.م (١٠–١٤ يوم)</div><a class="cta-top" style="display:inline-block;margin-top:10px;padding:12px 18px;border-radius:12px;background:var(--accent);color:#fff;font-weight:800" href="https://wa.me/201159476566?text='+(function(){return encodeURIComponent('أهلاً، عايز أطلب من لَيالي: '+p.name+'\nالسعر: '+egp(p.price_egp)+' ج.م')})()+'" target="_blank" rel="noopener">اطلب على واتساب</a>'+
+      '<div class="ship" style="margin-top:8px;font-size:14px;color:var(--muted)">الشحن ٦٠ ج.م · بيوصل ٣–٥ أيام عمل · مجاني فوق ١٬٥٠٠ ج.م · بره مصر ٤٥٠ ج.م (١٠–١٤ يوم)</div>'+
       (sizes?'<div class="opts"><p class="opt-l">المقاس <span style="opacity:.7">'+((p.mode==='wa')?'(اكتبه في رسالة الواتساب)':'(اكتبه في رسالة الواتساب)')+'</span></p><div class="chips" id="sizes">'+sizes+'</div></div>':'')+
       (colors?'<div class="opts"><p class="opt-l">اللون <span style="opacity:.7">'+((p.mode==='wa')?'(اكتبه في رسالة الواتساب)':'(اكتبه في رسالة الواتساب)')+'</span></p><div class="chips" id="colors">'+colors+'</div></div>':'')+
       buyBlock(p)+
