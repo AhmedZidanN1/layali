@@ -46,7 +46,9 @@
       'اللون: ' + (cl || '-'),
       'الاسم: ',
       'المحافظة: ',
-      'العنوان بالتفصيل: '].join('\n');
+      'العنوان بالتفصيل: ',
+      'الشحن: ٦٠ ج.م (مجاني فوق ١٬٥٠٠ ج.م)',
+      'الدفع: كاش عند الاستلام أو فودافون كاش'].join('\n');
   }
   function waOrderUrl(p){
     return 'https://wa.me/' + phoneE164() + '?text=' + encodeURIComponent(orderText(p));
@@ -131,7 +133,7 @@
     return '<footer><div class="wrap"><div class="cols">'+
       '<div><div class="brand" style="margin-bottom:10px"><span class="dot"></span>'+esc(C.name)+'</div>'+
       '<p style="max-width:38ch;line-height:1.8">'+esc(C.blurb)+'</p></div>'+
-      '<div><b style="color:var(--fg)">المتجر</b><a href="#/c/all">كل المنتجات</a><a href="#/terms">الشروط والاسترجاع</a><a href="#/terms#how">إزاي بيتم الطلب</a></div>'+
+      '<div><b style="color:var(--fg)">المتجر</b><a href="#/c/all">كل المنتجات</a><a href="shipping.html">الشحن والاسترجاع</a><a href="#/terms">الشروط والاسترجاع</a><a href="#/terms#how">إزاي بيتم الطلب</a></div>'+
       '<div><b style="color:var(--fg)">تواصل</b><a href="#/terms#contact">الدعم</a><a href="#/terms#privacy">الخصوصية</a>'+
         (C.channels||[]).map(function(c){return '<a href="'+esc(c.href)+'" target="_blank" rel="noopener">'+esc(c.label)+'</a>'}).join('')+'</div>'+
       '</div><div class="legal">'+esc(C.legal)+'</div></div></footer>';
