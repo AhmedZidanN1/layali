@@ -11,7 +11,7 @@
   var cta = document.querySelector('.cta');
   if (!cta) return;
   var govs = ['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الدقهلية','البحيرة','المنوفية','الغربية','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
-  var countries = ['مصر','أمريكا','أوروبا','دولة تانية'];
+  var countries = ['مصر'];
   var wrap = document.createElement('div');
   wrap.id = 'order';
   wrap.style.cssText = 'margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:16px;background:color-mix(in srgb,var(--card) 92%,transparent)';
@@ -20,10 +20,10 @@
   var inp = 'padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit';
   wrap.innerHTML =
     '<div style="font-weight:800;margin-bottom:4px">اطلب المنتج ده</div>'+
-    '<div style="color:var(--muted);font-size:13px;margin-bottom:12px">اكتب بياناتك وابعت الطلب على واتساب، وبنأكد معاك السعر والتوفر والشحن قبل التنفيذ. بنستقبل طلبات من مصر وأمريكا وأوروبا — تكلفة الشحن ومدة التوصيل بتتفق على واتساب.</div>'+
+    '<div style="color:var(--muted);font-size:13px;margin-bottom:12px">اكتب بياناتك وابعت الطلب على واتساب، وبنأكد معاك السعر والتوفر والشحن قبل التنفيذ. بنستقبل طلبات من مصر بس — تكلفة الشحن ومدة التوصيل بتتفق على واتساب.</div>'+
     '<div style="display:grid;gap:8px">'+
     '<input id="o-name" placeholder="الاسم بالكامل" style="'+inp+'">'+
-    '<input id="o-phone" inputmode="tel" placeholder="رقم الموبايل (مع كود الدولة لو بره مصر)" style="'+inp+'">'+
+    '<input id="o-phone" inputmode="tel" placeholder="رقم الموبايل" style="'+inp+'">'+
     '<select id="o-country" style="'+inp+'">'+cops+'</select>'+
     '<select id="o-gov" style="'+inp+'">'+opts+'</select>'+
     '<input id="o-city" placeholder="المدينة / الولاية" style="'+inp+';display:none">'+
