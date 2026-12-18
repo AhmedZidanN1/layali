@@ -76,11 +76,15 @@
   function observe(){
     var els = document.querySelectorAll('section > .wrap, .sec-h, .rail, .deck');
     [].forEach.call(els, function(el){
-      if (el.__m3d) return; el.__m3d = 1; el.classList.add('m3d-in');
+      if (el.__m3d) return; el.__m3d = 1;
+      var r = el.getBoundingClientRect();
+      if (r.top < (window.innerHeight || 800) * 0.92) return; // already on screen: never hide it
+      el.classList.add('m3d-in');
       var io = new IntersectionObserver(function(en){
         en.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('m3d-show'); io.unobserve(e.target); } });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.08 });
       io.observe(el);
+      setTimeout(function(){ el.classList.add('m3d-show'); }, 4000);
     });
   }
 
