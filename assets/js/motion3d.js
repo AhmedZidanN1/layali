@@ -6,9 +6,21 @@
     '.m3d-logo{display:block;margin:0 auto 6px;color:var(--fg);transform-style:preserve-3d;will-change:transform;filter:drop-shadow(0 18px 40px rgba(0,0,0,.5));text-align:center;font-weight:900;line-height:1;font-size:clamp(40px,7vw,96px);letter-spacing:-.02em}',
     '.m3d-logo svg{width:100%;height:auto;display:block}',
     'html,body{overflow-x:hidden}',
+    '.m3d-more{background:#0d0c0b;color:#f4efe8;padding:64px 5vw 78px}',
+    '.m3d-more-in{max-width:1180px;margin:0 auto}',
+    '.m3d-more-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px}',
+    '.m3d-more-h h2{font-size:clamp(20px,2.4vw,28px)}',
+    '.m3d-more-h a{font-size:13px;color:var(--st-accent,#7B9FD4);text-decoration:none}',
+    '.m3d-more-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}',
+    '.m3d-mc{display:block;text-decoration:none;color:inherit;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:12px;transition:transform .35s,box-shadow .35s}',
+    '.m3d-mc:hover{transform:translateY(-5px) rotateX(3deg);box-shadow:0 22px 44px rgba(0,0,0,.45)}',
+    '.m3d-mc-img{display:block;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#151413}',
+    '.m3d-mc-img img{width:100%;height:100%;object-fit:cover}',
+    '.m3d-mc b{display:block;margin-top:10px;font-size:13px;line-height:1.5;font-weight:600}',
+    '.m3d-mc i{display:block;margin-top:6px;font-style:normal;font-size:13px;color:var(--st-accent,#7B9FD4)}',
     '.st-decon{height:106vh;overflow:clip}',
     '.st-pin{padding:0 5vw}',
-    '.st-bands{transform:scale(.88);transform-origin:center;max-width:94%}',
+    '.st-bands{transform:scale(.8);transform-origin:center;width:88%;max-width:88%;margin-inline:auto}',
     '.st-bands{max-width:100%;margin-inline:auto}',
     'section.st-hero{display:none!important}',
     '.hero{perspective:1200px;padding-top:18px}',
@@ -73,6 +85,24 @@
     });
   }
 
+
+  function buildMore(items){
+    if (document.querySelector('.m3d-more')) return;
+    var decon = document.querySelector('.st-decon');
+    if (!decon || !items || items.length < 3) return;
+    var pick = items.slice(0, 6);
+    var sec = document.createElement('section');
+    sec.className = 'm3d-more';
+    sec.innerHTML = '<div class="m3d-more-in">' +
+      '<div class="m3d-more-h"><h2>منتجات تانية</h2><a href="#/c/all">كل المنتجات ←</a></div>' +
+      '<div class="m3d-more-grid">' + pick.map(function(p){
+        return '<a class="m3d-mc" href="p/' + p.slug + '.html">' +
+          '<span class="m3d-mc-img"><img src="' + p.img + '" alt="' + (p.name || '') + '" loading="lazy"></span>' +
+          '<b>' + (p.name || '') + '</b><i>' + Math.round(p.price_egp).toLocaleString('en-US') + ' ج.م</i></a>';
+      }).join('') + '</div></div>';
+    decon.parentNode.insertBefore(sec, decon.nextSibling);
+  }
+
   function observe(){
     var els = document.querySelectorAll('section > .wrap, .sec-h, .rail, .deck');
     [].forEach.call(els, function(el){
@@ -96,7 +126,7 @@
       bg = h.querySelector('.hero-bg');
       logoEl = null;
       buildLogo();
-      fetch('data/products.json').then(function(r){ return r.json(); }).then(function(d){ buildMarquee(d.products || []); }).catch(function(){});
+      fetch('data/products.json').then(function(r){ return r.json(); }).then(function(d){ buildMarquee(d.products || []); buildMore(d.products || []); }).catch(function(){});
       onScroll();
     }
     observe();
